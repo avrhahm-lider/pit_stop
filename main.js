@@ -1,6 +1,8 @@
+import { getData } from './data/dataFromAPI.js';
 import * as service from './service/pitStop.service.js'
 
 async function main() {
+    await getData
     console.log(`Pit Stop Queue - Race Team Management System
 Race engineer: "Let's check the current queue status on the pit wall."`);
     console.log("Loading queue data...");
