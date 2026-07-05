@@ -1,5 +1,5 @@
-import { NextCar } from "../utils/utils";
-import { readData } from "./file.service";
+import { NextCar } from "../utils/utils.js";
+import { readData } from "./file.service.js";
 
 
 export async function getRaceName() {
@@ -43,7 +43,7 @@ export async function getWaiting() {
   try {
     const data = await readData()
     let format = ""
-    for (car of cars){
+    for (let car of data.cars){
         if (car["status"] === "waiting")
         format += `- Car ##${car.carNumber} | Driver: ${car.driverName}` + "\n"
     }
@@ -57,7 +57,7 @@ export async function getNextCar() {
     const data = await readData()
     const car = await NextCar()
         if (car)
-            return `- Car ##${car.carNumber} | Driver: ${car.driverName}` + "\n"
+            return `>> Car #${car.carNumber} | Driver: ${car.driverName}` + "\n"
     return 
   } catch (e) {console.error(e)}
 }

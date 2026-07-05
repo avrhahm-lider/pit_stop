@@ -1,10 +1,13 @@
-import { readData } from "../service/file.service"
+import { readData } from "../service/file.service.js"
 export async function NextCar() {
   try {
     const data = await readData()
-    for (let i = data.cars.length; i >= 0; i--){
-        if (cars[i]["status"] === "waiting")
-            return cars[i]
+            console.log(data.cars);
+    for (let i = data.cars.length - 1; i > 0; i--){
+        console.log(i);
+        
+        if (data.cars[i]["status"] === "waiting")
+            return data.cars[i]
 
     }
     return 
